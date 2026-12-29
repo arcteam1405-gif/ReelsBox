@@ -1,0 +1,6 @@
+{
+  "name": "DOWNBOX + SandBox | انتخاب فیلم و کپی روی فلش",
+  "description": "پیش‌نمایش تعاملی اسلایدر عمودی فیلم و سریال برای تست جریان انتخاب مشتری و ارسال آدرس فایل‌ها به SandBox (TeraCopy).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

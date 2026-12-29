@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #07090e;
+    color: #ffffff;
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: font-size 180ms ease, background-color 220ms ease, color 220ms ease;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #07090e;
+    color: #ffffff;
+    line-height: 1.65;
+    overflow: hidden;
+    overscroll-behavior: none;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+}
+
+/* =====================================================================
+   Adaptive Vision Accessibility Profiles (دوربین / نزدیک‌بین / آستیگمات)
+   ===================================================================== */
+
+/* 1. ضعف بینایی پیش‌فرض: کلمات کمی بزرگ‌تر با خوانایی راحت‌تر */
+html[data-vision~='farsighted'] {
+  font-size: 19px;
+}
+
+@media (min-width: 640px) {
+  html[data-vision~='farsighted'] {
+    font-size: 20.5px;
+  }
+}
+
+html[data-vision~='farsighted'] body {
+  line-height: 1.75;
+}
+
+/* 2. نزدیک‌بین (Nearsighted): bold high-contrast typography and crisp borders */
+html[data-vision~='nearsighted'] {
+  font-size: 19.5px;
+  background-color: #030407;
+}
+
+@media (min-width: 640px) {
+  html[data-vision~='nearsighted'] {
+    font-size: 21.5px;
+  }
+}
+
+html[data-vision~='nearsighted'] body {
+  background-color: #030407;
+  color: #ffffff;
+}
+
+html[data-vision~='nearsighted'] h1,
+html[data-vision~='nearsighted'] h2,
+html[data-vision~='nearsighted'] h3 {
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+html[data-vision~='nearsighted'] .text-slate-200,
+html[data-vision~='nearsighted'] .text-slate-300,
+html[data-vision~='nearsighted'] .text-slate-400,
+html[data-vision~='nearsighted'] .text-slate-500,
+html[data-vision~='nearsighted'] .text-white\/45,
+html[data-vision~='nearsighted'] .text-white\/50,
+html[data-vision~='nearsighted'] .text-white\/55,
+html[data-vision~='nearsighted'] .text-white\/60,
+html[data-vision~='nearsighted'] .text-white\/65,
+html[data-vision~='nearsighted'] .text-white\/70,
+html[data-vision~='nearsighted'] .text-\[\#CBD5E1\],
+html[data-vision~='nearsighted'] .text-\[\#E2E8F0\] {
+  color: #ffffff;
+}
+
+html[data-vision~='nearsighted'] p,
+html[data-vision~='nearsighted'] span {
+  font-weight: 700;
+}
+
+html[data-vision~='nearsighted'] .vision-scrim {
+  opacity: 0.96;
+}
+
+html[data-vision~='nearsighted'] button {
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* 3. آستیگمات (Astigmatism): matte charcoal backdrop & warm off-white text to eliminate halation/glare */
+html[data-vision~='astigmatism'] {
+  font-size: 19px;
+  background-color: #141720;
+}
+
+@media (min-width: 640px) {
+  html[data-vision~='astigmatism'] {
+    font-size: 20.5px;
+  }
+}
+
+html[data-vision~='astigmatism'][data-vision~='farsighted'] {
+  font-size: 20.5px;
+}
+
+@media (min-width: 640px) {
+  html[data-vision~='astigmatism'][data-vision~='farsighted'] {
+    font-size: 22px;
+  }
+}
+
+html[data-vision~='astigmatism'] body {
+  background-color: #141720;
+  color: #eef1f6;
+  line-height: 1.85;
+  letter-spacing: 0.015em;
+}
+
+html[data-vision~='astigmatism'] .text-white {
+  color: #eef1f6;
+}
+
+html[data-vision~='astigmatism'] .text-slate-300,
+html[data-vision~='astigmatism'] .text-slate-400,
+html[data-vision~='astigmatism'] .text-slate-500,
+html[data-vision~='astigmatism'] .text-white\/45,
+html[data-vision~='astigmatism'] .text-white\/50,
+html[data-vision~='astigmatism'] .text-white\/55,
+html[data-vision~='astigmatism'] .text-white\/60,
+html[data-vision~='astigmatism'] .text-white\/65,
+html[data-vision~='astigmatism'] .text-white\/70 {
+  color: #d3dbe7;
+}
+
+html[data-vision~='astigmatism'] p,
+html[data-vision~='astigmatism'] span {
+  font-weight: 600;
+  text-shadow: none !important;
+}
+
+html[data-vision~='astigmatism'] .vision-surface {
+  background-color: #141720 !important;
+}
+
+html[data-vision~='astigmatism'] .vision-scrim {
+  background-color: rgba(20, 23, 32, 0.58);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cinema-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cinema-scroll::-webkit-scrollbar-track {
+  background: rgba(13, 17, 26, 0.45);
+}
+
+.cinema-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+.cinema-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
